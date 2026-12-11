@@ -229,8 +229,9 @@ const Header = ({ mobileSidebarOpen, setMobileSidebarOpen }) => {
                     </svg>
                     My Profile
                   </Link>
-                  {/* Hidden for now — there is no Settings page yet */}
-                  {/* <Link
+                  {/* Settings — admin only (contact inquiry alerts, browser push) */}
+                  {userData?.role === "admin" && (
+                  <Link
                     to="/settings"
                     className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150"
                     onClick={() => setDropdownOpen(false)}
@@ -255,7 +256,8 @@ const Header = ({ mobileSidebarOpen, setMobileSidebarOpen }) => {
                       />
                     </svg>
                     Settings
-                  </Link> */}
+                  </Link>
+                  )}
                   <hr className="my-2 border-gray-100" />
                   <button
                     onClick={() => {

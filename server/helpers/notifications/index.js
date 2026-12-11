@@ -4,6 +4,7 @@ const { resolveAudience, AUDIENCE_BY_ROLE } = require("./resolveAudience");
 const { renderTemplate, recipientValues } = require("./renderTemplate");
 const { sendQuietly } = require("./sendQuietly");
 const { notifySubscriptionActivated } = require("./subscriptionNotices");
+const { notifyContactInquiry } = require("./contactUsNotices");
 
 /**
  * The notification layer's public surface.
@@ -33,4 +34,7 @@ module.exports = {
   // Subscription notices (phase 3). The rest of the set lands with the
   // lifecycle and job phases in docs/SUBSCRIPTIONS.md §10.
   notifySubscriptionActivated,
+  // Admin alert when the public Contact Us form is submitted. Channels and
+  // recipient addresses come from the admin settings screen.
+  notifyContactInquiry,
 };

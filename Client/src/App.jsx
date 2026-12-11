@@ -198,6 +198,13 @@ const ContactInquiriesPage = lazy(() =>
   })),
 );
 
+/* ===================== SETTINGS ===================== */
+const SettingsPage = lazy(() =>
+  import("./pages/settings/SettingsPage").then((m) => ({
+    default: m.SettingsPage,
+  })),
+);
+
 /* ===================== TERMS & PRIVACY ===================== */
 const TermsPage = lazy(() =>
   import("./pages/terms/TermsPage").then((m) => ({ default: m.TermsPage })),
@@ -241,6 +248,7 @@ const App = () => {
               <Route element={<MainLayout />}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/users" element={<UserPage />} />
                 <Route path="/users/add" element={<UserAddEdit />} />
                 <Route path="/users/update/:id" element={<UserAddEdit />} />

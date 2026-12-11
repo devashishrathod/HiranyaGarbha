@@ -41,6 +41,11 @@ const API_ENDPOINTS = {
     UPDATE: "/plan-videos/update/:id",
     DELETE: "/plan-videos/delete/:id",
   },
+  // Admin settings. GET returns the values plus `delivery` (whether the server
+  // has mail / FCM configured); PUT takes { pushEnabled, emailEnabled, emails }.
+  SETTINGS: {
+    CONTACT_US_NOTIFICATIONS: "/settings/contact-us-notifications",
+  },
   CONTACT_US: {
     GET_ALL: "/contact-us/getAll",
     GET_ONE: "/contact-us/get/:id",

@@ -428,6 +428,28 @@ Same shape as phase 2: `helpers/notifications/subscriptionNotices.js`, thin wrap
 
 The remaining rows and the phasing behind them live in [SUBSCRIPTIONS.md](./SUBSCRIPTIONS.md) §9.
 
+### ✅ Admin alert — contact inquiries *(done)*
+
+When the public Contact Us form is submitted (`POST /contact-us/create`), `services/contactUs/createContactUs.js` fires `notifyContactInquiry()` (`helpers/notifications/contactUsNotices.js`) through `sendQuietly()`, **without awaiting it** — the visitor's response never waits on SMTP or FCM.
+
+| Channel | What happens | Switch |
+|---|---|---|
+| push | one `notify()` per active admin: bell row (`CONTACT_INQUIRY`, `deepLink: /contact-inquiries`) + push to their registered device | `pushEnabled` |
+| email | one `sendMail()` to every configured address, **Reply-To = the inquirer**, so Reply answers them directly | `emailEnabled` + `emails[]` |
+
+Settings live in `models/Setting.js` (`key: "app"`, block `contactUsNotifications`), admin-only API:
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/settings/contact-us-notifications` | values + `delivery: { emailConfigured, pushConfigured }` |
+| `PUT` | `/settings/contact-us-notifications` | body `{ pushEnabled?, emailEnabled?, emails?[] }` (max 10). 422 if email is on with no address |
+
+Before an admin first saves, both channels are on and mail goes to `NODEMAILER_EMAIL`. Optional `ADMIN_PANEL_URL` in the server `.env` adds an "Open contact inquiries" button to the mail.
+
+**Admin panel:** profile menu → **Settings** (`Client/src/pages/settings/SettingsPage.jsx`).
+
+**Browser push for the panel:** the panel registers its FCM web token through the existing `POST /notifications/device/register` (`platform: "web"`), so `dispatchPush` delivers to it with no special case. Needs the Firebase **web app** config of the same project as `FCM_PROJECT_ID` in `Client/.env` (`VITE_FIREBASE_API_KEY`, `_PROJECT_ID`, `_MESSAGING_SENDER_ID`, `_APP_ID`, `_VAPID_KEY`); without them browser push stays off and bell + email still work. Service worker: `Client/public/firebase-messaging-sw.js`. Logout unregisters the browser's token. Only admins register a browser — a doctor's token is their phone (§9.1, one token per user).
+
 ### Phase 4 — SMS & WhatsApp
 
 - **SMS** — 2Factor is already a dependency (`TWO_FACTOR_API_KEY`) but only used for OTP. Transactional SMS needs a **DLT-registered sender ID and template** on the account; confirm before building.

@@ -275,6 +275,11 @@ module.exports = {
     SUBSCRIPTION_EXPIRED: "SUBSCRIPTION_EXPIRED",
     SUBSCRIPTION_CANCELLED: "SUBSCRIPTION_CANCELLED",
 
+    // ---- admin alerts ----
+    // A visitor submitted the public Contact Us form. Sent to every active
+    // admin; see helpers/notifications/contactUsNotices.js.
+    CONTACT_INQUIRY: "CONTACT_INQUIRY",
+
     // ---- misc ----
     REPORT_UPLOADED: "REPORT_UPLOADED",
     SYSTEM: "SYSTEM",

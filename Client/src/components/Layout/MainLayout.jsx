@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import useAuth from "../../hooks/useAuth";
+import useAdminWebPush from "../../hooks/useAdminWebPush";
 import { getUserProfile } from "../../store/auth/authActions";
 
 class RouteErrorBoundary extends React.Component {
@@ -46,6 +47,9 @@ const MainLayout = () => {
       dispatch(getUserProfile());
     }
   }, [dispatch, isAuthenticated, user]);
+
+  // Browser push for admins; a no-op for everyone else and when unconfigured.
+  useAdminWebPush(isAuthenticated ? user : null);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;

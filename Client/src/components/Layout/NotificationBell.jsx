@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import { useQueryClient } from "@tanstack/react-query";
 import { Bell, BellOff, CheckCheck, RotateCcw } from "lucide-react";
@@ -31,6 +31,7 @@ const whenLabel = (value) => {
  */
 const NotificationBell = ({ showManageLink = false }) => {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const panelRef = useRef(null);
 
@@ -85,10 +86,19 @@ const NotificationBell = ({ showManageLink = false }) => {
   });
 
   const handleItemClick = (item) => {
-    if (item.isRead) return;
-    markRead({
-      url: withPath(API_ENDPOINTS.NOTIFICATIONS.MY.READ, { id: item._id }),
-    });
+    if (!item.isRead) {
+      markRead({
+        url: withPath(API_ENDPOINTS.NOTIFICATIONS.MY.READ, { id: item._id }),
+      });
+    }
+
+    // Panel routes only ("/contact-inquiries"); app:// links are for the
+    // mobile apps and mean nothing here.
+    const deepLink = item?.meta?.deepLink;
+    if (typeof deepLink === "string" && deepLink.startsWith("/")) {
+      setOpen(false);
+      navigate(deepLink);
+    }
   };
 
   const renderBody = () => {

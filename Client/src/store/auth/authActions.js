@@ -7,6 +7,7 @@ import {
 } from "./authSlice";
 import axiosInstance from "../../api/axiosInstance";
 import API_ENDPOINTS from "../../api/apiEndpoint";
+import { unregisterWebPush } from "../../utils/webPush";
 
 // Login action
 export const login = (credentials) => async (dispatch) => {
@@ -30,6 +31,10 @@ export const login = (credentials) => async (dispatch) => {
 
 // Logout action
 export const logoutUser = () => async (dispatch) => {
+  // While the auth header is still set: stop this browser receiving the
+  // logged-out admin's push alerts. Never throws.
+  await unregisterWebPush();
+
   try {
     // Clear token from axios headers
     delete axiosInstance.defaults.headers.common["Authorization"];

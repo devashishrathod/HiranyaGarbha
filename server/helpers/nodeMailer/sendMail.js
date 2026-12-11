@@ -80,10 +80,16 @@ const renderHtml = ({ title, body, ctaLabel, ctaUrl, footnote }) => `
  * fires, so their `{ success }` return value is meaningless and a bounced OTP
  * looks identical to a delivered one. This returns the real outcome.
  *
+ * `to` may be one address, a comma-separated list or an array. `replyTo` sets
+ * where the recipient's Reply goes — Gmail SMTP always sends *from*
+ * NODEMAILER_EMAIL, so this is how a mail about someone else (a contact
+ * inquiry) can be answered straight back to that person.
+ *
  * @returns {Promise<{sent:boolean, skipped?:boolean, error?:string, messageId?:string}>}
  */
 exports.sendMail = async ({
   to,
+  replyTo,
   subject,
   title,
   body,
@@ -92,6 +98,8 @@ exports.sendMail = async ({
   ctaUrl,
   footnote,
 }) => {
+  if (Array.isArray(to)) to = to.filter(Boolean).join(", ");
+
   if (!to) return { sent: false, skipped: true, error: "no recipient address" };
 
   if (!isMailConfigured()) {
@@ -108,6 +116,7 @@ exports.sendMail = async ({
     const info = await getTransporter().sendMail({
       from: process.env.NODEMAILER_EMAIL,
       to,
+      ...(replyTo ? { replyTo } : {}),
       subject: subject || title,
       html:
         html ||

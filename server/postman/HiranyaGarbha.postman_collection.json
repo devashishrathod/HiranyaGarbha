@@ -665,6 +665,38 @@
           "response": []
         },
         {
+          "name": "getPregnancyTracker",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{Hiranya-userToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{Hiranya-baseUrl}}patients/pregnancy-tracker",
+              "host": [
+                "{{Hiranya-baseUrl}}patients"
+              ],
+              "path": [
+                "pregnancy-tracker"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "68f0a1b2c3d4e5f6a7b8c9d4",
+                  "description": "Admin token only: User._id of the patient. Ignored for a patient token",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Home screen pregnancy tracker: week, trimester, days to due date, progress and baby size, worked out from the patient's LMP / EDD. See docs/PREGNANCY_TRACKER.md"
+          },
+          "response": []
+        },
+        {
           "name": "getAllPatients",
           "request": {
             "method": "GET",
